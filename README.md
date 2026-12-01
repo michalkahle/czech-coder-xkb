@@ -1,4 +1,4 @@
-# Use both US and Czech keyboard layout in Linux without switching
+# Use both US and Czech keyboard layout in Linux or Mac without switching
 Constant keyboard layout switching hampers your productivity. It certainly hampered mine. With this keyboard layout you can forget about keyboard switching and let your muscle memory handle it.
 
 Czech coder layout is inspired by the Czech Programmers keyboard layout in Windows with **one significant difference:** Czech coder lets you type fluently in Czech with pressed AltGr without the need to release it! When you do release the AltGr, you are back to US layout which is optimal for coding.
