@@ -37,9 +37,7 @@ Look into the patches what needs to be done. When you make it work, please submi
 
 If you run into troubles please open an issue so that we can fix it.
 
-Very similar layout is [available for macOS](http://blog.destil.cz/2012/10/ceska-programatorska-klavesnice-pro-mac.html).
-
-#### Wayland
+### Wayland
 
 In wayland, input and output configuration is the job of the compositor. Thus, setting a keyboard layout varies. 
 
@@ -61,6 +59,28 @@ input "type:keyboard" {
 
 
 If you know how to set up keyboard layout for other WMs/DEs, please submit a PR.
+
+### Mac
+
+This repository now includes `CzechCoders.keylayout` keyboard layout file for Mac. Install by copying to `~/Library/Keyboard\ Layouts/`. I'd also recommend swapping right command and option keys which makes reaching the Czech characters easier with right thumb for touch typists. To achieve this, save the following xms as `~/Library/LaunchAgents/local.swap-right-cmd-opt.plist`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.swap-right-cmd-opt</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/hidutil</string>
+    <string>property</string>
+    <string>--set</string>
+    <string>{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x7000000E7,"HIDKeyboardModifierMappingDst":0x7000000E6},{"HIDKeyboardModifierMappingSrc":0x7000000E6,"HIDKeyboardModifierMappingDst":0x7000000E7}]}</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+</dict>
+</plist>
+```
 
 # Používejte na Linuxu americké i české rozložení kláves bez přepínání
 Neustálé přepínání rozložení klávesnice sníží vaši produktivitu. Mně strašně lezlo na nervy. S tímto rozložením můžete přestat myslet na přepínání klávesnice a nechat to vašemu podvědomí.
